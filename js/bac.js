@@ -44,12 +44,12 @@ SITE.push({
 <p>Le peuple est sujet de « a sué » mais objet de « pressure » : la syntaxe elle-même le montre à la fois producteur de la richesse et victime de ceux, désignés par un « on » anonyme, qui l'exploitent. Le présent de la relative, face au passé composé de la principale, souligne que l'oppression continue.</p>` },
       { t: "quiz", titre: "As-tu retenu la méthode ?",
         questions: [
-          { q: "Combien de temps de préparation consacrer à la question de grammaire ?", choix: ["3 à 5 minutes sur les 30", "15 minutes", "Aucun : on improvise"], bon: 0, expl: "L'explication linéaire et l'entretien occupent le reste." },
-          { q: "Par quoi commence toute analyse ?", choix: ["Repérer les verbes conjugués pour délimiter les propositions", "Chercher les figures de style", "Donner la nature de chaque mot"], bon: 0, expl: "La macrostructure d'abord : un verbe conjugué, une proposition." },
+          { q: "Combien de temps de préparation consacrer à la question de grammaire ?", choix: ["3 à 5 minutes sur les 30", "15 minutes, la moitié du temps", "Aucune : on improvise devant le jury"], bon: 0, expl: "L'explication linéaire et l'entretien occupent le reste." },
+          { q: "Par quoi commence toute analyse ?", choix: ["Repérer les verbes conjugués pour délimiter les propositions", "Chercher les figures de style présentes dans la phrase", "Donner la nature et la fonction de chaque mot, dans l'ordre"], bon: 0, expl: "La macrostructure d'abord : un verbe conjugué, une proposition." },
           { q: "La question porte seulement sur la négation. Que traites-tu dans la microstructure ?", choix: ["Uniquement les négations", "Tous les mots de la phrase", "Uniquement les verbes"], bon: 0, expl: "On reste sur le fait demandé : deux minutes passent vite." },
           { q: "Comment formuler une fonction ?", choix: ["« sujet du verbe a sué »", "« sujet »", "« c'est celui qui fait l'action »"], bon: 0, expl: "Une fonction se donne toujours par rapport à un autre mot." },
-          { q: "Par quoi termines-tu ta réponse ?", choix: ["Une phrase qui relie le fait de langue au sens du texte", "Un résumé du texte", "Rien : on s'arrête à l'analyse"], bon: 0, expl: "C'est ce qui montre que la grammaire t'aide à lire." },
-          { q: "Tu n'as pas eu le temps de préparer la question. Que fais-tu ?", choix: ["J'applique la méthode à voix haute : verbes, propositions, puis le fait demandé", "Je dis que je ne sais pas", "Je refuse la question"], bon: 0, expl: "On ne refuse jamais : une analyse partielle rapporte des points." }
+          { q: "Par quoi termines-tu ta réponse ?", choix: ["Une phrase qui relie le fait de langue au sens du texte", "Un résumé du passage dont la phrase est extraite", "Le rappel des définitions apprises en cours"], bon: 0, expl: "C'est ce qui montre que la grammaire t'aide à lire." },
+          { q: "Tu n'as pas eu le temps de préparer la question. Que fais-tu ?", choix: ["J'applique la méthode à voix haute : verbes, propositions, puis le fait demandé", "Je dis honnêtement que je ne sais pas, pour ne pas perdre de temps devant le jury", "Je demande à l'examinateur de passer directement à l'entretien sur l'œuvre choisie"], bon: 0, expl: "On ne refuse jamais : une analyse partielle rapporte des points." }
         ] }
     ]
   },
