@@ -1,0 +1,179 @@
+/* Rubrique Oral, sous-partie « Les textes de l'oral » : 4 séquences, une fiche de révision par texte.
+   Pour ajouter un texte : pousser un objet dans TEXTES (seq = numéro de séquence, num = numéro du texte sur 16).
+   Le temps d'étude de l'oral blanc se calcule seul, au prorata du nombre de vers (ou de lignes) de chaque mouvement. */
+var SEQUENCES = [
+  { n: 1, titre: "Séquence 1" },
+  { n: 2, titre: "Séquence 2" },
+  { n: 3, titre: "Séquence 3" },
+  { n: 4, titre: "Séquence 4" }
+];
+var TEXTES = [
+  {
+    id: "texte-5", seq: 2, num: 5, titre: "« Le Mal »", auteur: "Arthur Rimbaud",
+    source: "<i>Cahier de Douai</i> (1870) · sonnet en alexandrins",
+    essentiel: [
+      ["Projet de lecture", "Comment le poète dénonce-t-il différentes formes du « mal » ?"],
+      ["Structure", "Une seule phrase. Quatrains = subordonnées « Tandis que » (l'horreur de la guerre) ; v. 7-8 = incise entre tirets (la Nature) ; tercets = principale (l'indifférence de Dieu)."],
+      ["Fil rouge", "Le Roi → la Nature → Dieu : deux puissances qui rient du malheur encadrent la seule figure du bien."],
+      ["Conclusion", "« Le Mal » = la guerre ET la religion, institution cupide digne de Tartuffe. Ouverture : « Le Châtiment de Tartufe »."]
+    ],
+    mouvements: [
+      { de: 1, a: 6, debut: "« Tandis que les crachats »", fin: "« un tas fumant ; »", titre: "Un tableau épique qui dénonce la guerre", parties: [
+        ["a) Le temps de la guerre", [["subordonnée temporelle + hyperbole", "« Tandis que… Sifflent tout le jour par l'infini du ciel bleu »", [1, 2]]]],
+        ["b) Un tableau sensoriel", [["synesthésie (vue, ouïe, odorat, toucher)", "« crachats rouges », « sifflent », « tas fumant »", [1, 2, 6]]]],
+        ["c) La violence de la guerre", [["métaphore + allitérations [kr]/[r]", "« les crachats rouges de la mitraille »", [1]], ["relative choquante", "« près du Roi qui les raille »", [3]], ["pluriel + nombre après la césure", "« Croulent les bataillons en masse dans le feu »", [4]]]],
+        ["d) La dévastation des hommes", [["hyperbole du nombre + verbe à la rime", "« cent milliers d'hommes », « broie »", [5, 6]]]]] },
+      { de: 7, a: 8, debut: "« – Pauvres morts ! »", fin: "« saintement !... – »", titre: "L'apostrophe à la Nature", parties: [
+        ["", [["pause entre tirets, registre pathétique", "« Pauvres morts ! »", [7]], ["rythme ternaire croissant (prière)", "« dans l'été, dans l'herbe, dans ta joie »", [7]], ["apostrophe, Nature créatrice", "« ô toi qui fis ces hommes saintement »", [8]]]]] },
+      { de: 9, a: 14, debut: "« – Il est un Dieu »", fin: "« dans leur mouchoir ! »", titre: "Dieu exploite la douleur des mères", parties: [
+        ["a) v. 9-11 : un Dieu égoïste", [["rire choquant (rappelle le Roi)", "« Il est un Dieu, qui rit »", [9]], ["lexique du faste + rime or / s'endort", "« grands calices d'or », « s'endort »", [10, 11]]]],
+        ["b) v. 12-14 : un Dieu corrompu", [["subordonnée temporelle : seul l'argent le réveille", "« Et se réveille, quand des mères »", [12]], ["pathétique, mater dolorosa", "« pleurant sous leur vieux bonnet noir »", [13]], ["générosité des pauvres, diérèse", "« un gros sou lié dans leur mouchoir »", [14]]]]] }
+    ],
+    strophes: [4, 8, 11],
+    vers: ["Tandis que les crachats rouges de la mitraille", "Sifflent tout le jour par l'infini du ciel bleu ;", "Qu'écarlates ou verts, près du Roi qui les raille,", "Croulent les bataillons en masse dans le feu ;", "Tandis qu'une folie épouvantable broie", "Et fait de cent milliers d'hommes un tas fumant ;", "– Pauvres morts ! dans l'été, dans l'herbe, dans ta joie,", "Nature ! ô toi qui fis ces hommes saintement !... –", "– Il est un Dieu, qui rit aux nappes damassées", "Des autels, à l'encens, aux grands calices d'or ;", "Qui dans le bercement des hosannah s'endort,", "Et se réveille, quand des mères, ramassées", "Dans l'angoisse, et pleurant sous leur vieux bonnet noir,", "Lui donnent un gros sou lié dans leur mouchoir !"]
+  }
+];
+var TEXTE_PAR_ID = {};
+TEXTES.forEach(function (t) { TEXTE_PAR_ID[t.id] = t; });
+
+/* Bloc affiché sous les modules de la rubrique Oral */
+function blocTextesOral() {
+  var h = '<section class="textes-oral"><h2>Les textes de l\'oral</h2><p class="muet">Pour chaque texte : la fiche à trous, le découpage sur le texte nu et l\'oral blanc chronométré.</p><div class="sequences">';
+  SEQUENCES.forEach(function (s) {
+    var ts = TEXTES.filter(function (t) { return t.seq === s.n; }).sort(function (a, b) { return a.num - b.num; });
+    h += '<div class="sequence"><h3>' + s.titre + '</h3>' + (ts.length ? '<ul>' + ts.map(function (t) {
+      return '<li><a href="#' + t.id + '"><span class="tnum">' + t.num + '</span><span><b>' + t.titre + '</b>' + t.auteur + '</span></a></li>';
+    }).join("") + '</ul>' : '<p class="muet">Textes à venir.</p>') + '</div>';
+  });
+  return h + '</div></section>';
+}
+
+/* Page de révision d'un texte */
+var vueTexte = (function () {
+  var CLE = "pilote-textes-v1", mem = {}, tick = null;
+  try { mem = JSON.parse(localStorage.getItem(CLE) || "{}"); } catch (e) {}
+  function sauver() { try { localStorage.setItem(CLE, JSON.stringify(mem)); } catch (e) {} }
+  window.addEventListener("hashchange", function () { clearInterval(tick); tick = null; });
+  var mmss = function (s) { return Math.floor(s / 60) + ":" + ("0" + Math.round(s % 60)).slice(-2); };
+
+  return function (app, t, onglet) {
+    clearInterval(tick); tick = null;
+    var id = 0, m0 = mem[t.id] || (mem[t.id] = {});
+    function cache(inner) { var k = "c" + (id++); return '<span class="carte"><button type="button" class="cache masque" data-k="' + k + '">' + inner + '</button><span class="note-r"><button type="button" class="oui">Je savais</button><button type="button" class="non">À revoir</button></span></span>'; }
+    function proc(p) { return '<span class="lab">' + p[0] + ' : </span><span class="cit">' + p[1] + '</span>'; }
+    var nbv = t.vers.length;
+    app.innerHTML = '<p class="fil"><a href="#oral">← L\'oral</a></p>' +
+      '<p class="surtitre">Séquence ' + t.seq + ' · texte ' + t.num + ' sur 16</p><h1 tabindex="-1">' + t.titre + ', ' + t.auteur + '</h1><p class="muet">' + t.source + '</p>' +
+      '<div class="pastilles onglets" role="tablist"><button type="button" data-o="fiche">Fiche à trous</button><button type="button" data-o="nu">Texte nu</button><button type="button" data-o="oral">Oral blanc 23 min</button></div>' +
+      '<section class="etape" id="o-fiche"><div class="actions" style="margin-top:0"><button class="btn second" type="button" id="tc">Tout cacher</button><button class="btn second" type="button" id="tr">Tout révéler</button><button class="btn second" type="button" id="tm">Cacher seulement « à revoir »</button></div><p class="muet" id="score" style="margin:.8rem 0 0"></p>' +
+        '<p>Récite à voix haute, puis touche une case pour vérifier et dis si tu savais.</p><h3>L\'essentiel</h3><div class="ess">' +
+        t.essentiel.map(function (x) { return '<p><span class="lab">' + x[0] + ' : </span>' + cache(x[1]) + '</p>'; }).join("") + '</div><h3>Le plan</h3><div class="mvts">' +
+        t.mouvements.map(function (m, i) {
+          return '<div class="mvt"><div class="mvt-tete"><b>Mouvement ' + (i + 1) + '</b><span>v. ' + m.de + '-' + m.a + '</span></div><div class="mvt-corps"><p><span class="k">début</span>' + cache('<span class="cit">' + m.debut + '</span>') + ' <span class="k">fin</span>' + cache('<span class="cit">' + m.fin + '</span>') + '</p><p class="mvt-titre">' + cache(m.titre) + '</p>' +
+            m.parties.map(function (pa) { return (pa[0] ? '<p class="sp">' + cache(pa[0]) + '</p>' : '') + pa[1].map(function (p) { return '<p class="pr">' + cache(proc(p)) + '</p>'; }).join(""); }).join("") + '</div></div>';
+        }).join("") + '</div></section>' +
+      '<section class="etape" id="o-nu" hidden><div class="nu-grille"><div class="texte nu" id="poeme"></div><div><aside class="cle"><p><strong>1. Découpe le texte.</strong> Touche l\'espace entre deux vers pour y placer une coupure de mouvement, puis vérifie.</p><div class="actions" style="margin-top:.6rem"><button class="btn" type="button" id="verif">Vérifier</button><button class="btn second" type="button" id="eff">Effacer</button></div><p id="res" style="margin-top:.6rem;font-weight:700"></p></aside><aside class="astuce"><p><strong>2. Retrouve les procédés.</strong> Touche un vers, nomme d\'abord le procédé à voix haute, puis touche la case pour vérifier.</p></aside></div></div></section>' +
+      '<section class="etape" id="o-oral" hidden><p class="genre">Préparation du brouillon · 23 minutes</p><div class="chrono-oral"><output id="clock">23:00</output><div><b id="nowLab">Prêt ? Le texte nu et une feuille de brouillon seulement.</b><span class="muet" id="nowLeft"></span></div></div><div class="seg" id="seg"></div><div class="actions"><button class="btn" type="button" id="go">Démarrer</button><button class="btn second" type="button" id="stop">Remettre à zéro</button></div><ol class="etapes-oral" id="steps"></ol><p class="muet" id="prorata"></p></section>';
+    var $ = function (s) { return app.querySelector(s); };
+
+    /* Fiche à trous */
+    var cartes = function () { return [].slice.call(app.querySelectorAll("#o-fiche .cache")); };
+    function peindre() {
+      var c = cartes(); c.forEach(function (b) { b.classList.toggle("arevoir", m0[b.dataset.k] === 0); });
+      var y = c.filter(function (b) { return m0[b.dataset.k] === 1; }).length, n = c.filter(function (b) { return m0[b.dataset.k] === 0; }).length;
+      $("#score").innerHTML = "<b>" + y + "</b> sues · <b>" + n + "</b> à revoir · " + c.length + " cases";
+    }
+    $("#o-fiche").addEventListener("click", function (e) {
+      var b = e.target.closest(".cache");
+      if (b) { b.classList.toggle("masque"); b.nextElementSibling.classList.toggle("on", !b.classList.contains("masque")); return; }
+      var r = e.target.closest(".note-r button");
+      if (r) { var b2 = r.parentNode.previousElementSibling; m0[b2.dataset.k] = r.classList.contains("oui") ? 1 : 0; sauver(); r.parentNode.classList.remove("on"); peindre(); }
+    });
+    $("#tc").onclick = function () { cartes().forEach(function (b) { b.classList.add("masque"); b.nextElementSibling.classList.remove("on"); }); };
+    $("#tr").onclick = function () { cartes().forEach(function (b) { b.classList.remove("masque"); b.nextElementSibling.classList.remove("on"); }); };
+    $("#tm").onclick = function () { cartes().forEach(function (b) { b.classList.toggle("masque", m0[b.dataset.k] === 0); b.nextElementSibling.classList.remove("on"); }); };
+    peindre();
+
+    /* Texte nu */
+    var CUTS = t.mouvements.slice(0, -1).map(function (m) { return m.a; }), cuts = {}, verifie = false;
+    var PROCS = []; t.mouvements.forEach(function (m) { m.parties.forEach(function (pa) { pa[1].forEach(function (p) { PROCS.push(p); }); }); });
+    function poeme() {
+      var h = verifie ? '<div class="gap coupe bon"><span>Mvt 1 : ' + t.mouvements[0].titre + '</span></div>' : '';
+      t.vers.forEach(function (l, i) {
+        var v = i + 1;
+        if (v > 1) {
+          var c = !!cuts[v - 1], cls = "gap" + (c ? " coupe" : ""), tag = c ? "coupure" : "";
+          if (verifie) { var k = CUTS.indexOf(v - 1); if (k >= 0) { cls = "gap coupe " + (c ? "bon" : "manque"); tag = "Mvt " + (k + 2) + " : " + t.mouvements[k + 1].titre; } else if (c) { cls += " faux"; tag = "coupure en trop"; } }
+          h += '<div class="' + cls + '" data-g="' + (v - 1) + '"><span>' + tag + '</span></div>';
+        }
+        h += '<span class="v ligne" data-v="' + v + '">' + l + '</span>';
+        if (t.strophes.indexOf(v) >= 0) h += '<span class="str"></span>';
+      });
+      $("#poeme").innerHTML = h;
+    }
+    $("#poeme").addEventListener("click", function (e) {
+      var g = e.target.closest(".gap[data-g]");
+      if (g) { var n = +g.dataset.g; if (cuts[n]) delete cuts[n]; else cuts[n] = 1; verifie = false; $("#res").textContent = ""; poeme(); return; }
+      var hb = e.target.closest(".inl .cache"); if (hb) { hb.classList.toggle("masque"); return; }
+      var ln = e.target.closest(".ligne");
+      if (ln) {
+        var v = +ln.dataset.v;
+        [].forEach.call(app.querySelectorAll(".ligne"), function (x) { x.classList.toggle("sel", x === ln); });
+        [].forEach.call(app.querySelectorAll(".inl"), function (x) { x.remove(); });
+        var list = PROCS.filter(function (p) { return p[2].indexOf(v) >= 0; });
+        var box = document.createElement("div"); box.className = "inl";
+        box.innerHTML = list.length ? '<p class="muet">' + list.length + ' procédé' + (list.length > 1 ? 's' : '') + ' à retrouver sur ce vers :</p>' + list.map(function (p) { return '<p><button type="button" class="cache masque">' + proc(p) + '</button></p>'; }).join("") : '<p class="muet">Pas de procédé clé de la fiche sur ce vers.</p>';
+        ln.after(box);
+      }
+    });
+    $("#verif").onclick = function () {
+      verifie = true; var ok = CUTS.filter(function (c) { return cuts[c]; }).length, trop = Object.keys(cuts).filter(function (c) { return CUTS.indexOf(+c) < 0; }).length;
+      $("#res").textContent = ok === CUTS.length && !trop ? "Bravo : les " + t.mouvements.length + " mouvements sont bien délimités." : ok + " coupure" + (ok > 1 ? "s" : "") + " juste" + (ok > 1 ? "s" : "") + " sur " + CUTS.length + (trop ? ", " + trop + " en trop" : "") + ". Les bonnes limites sont en vert.";
+      poeme();
+    };
+    $("#eff").onclick = function () { cuts = {}; verifie = false; $("#res").textContent = ""; poeme(); };
+    poeme();
+
+    /* Oral blanc : 23 min, étude (12 min) au prorata du nombre de vers */
+    var TOTAL = 1380, S0 = 300, ST = 720, acc = S0;
+    var etudes = t.mouvements.map(function (m, i) {
+      var len = m.a - m.de + 1, d = Math.round(ST * len / nbv / 10) * 10, e = { a: acc, b: i === t.mouvements.length - 1 ? S0 + ST : acc + d, sub: true, c: "#3d6d9e", court: "M" + (i + 1), len: len,
+        l: "Mouvement " + (i + 1) + " (v. " + m.de + "-" + m.a + ", " + len + " vers sur " + nbv + ")",
+        d: "Retrouver les procédés et les citations, noter les sous-parties" + (m.parties.filter(function (p) { return p[0]; }).length ? " : " + m.parties.map(function (p) { return p[0]; }).filter(Boolean).join(" ; ") : "") + "." };
+      acc = e.b; return e;
+    });
+    var ETAPES = [{ a: 0, b: 180, c: "#9A6B00", court: "Lecture", l: "Lire et chercher la problématique", d: "Lire le texte pour préparer la lecture expressive, poser des repères de versification, retrouver le projet de lecture." },
+      { a: 180, b: 300, c: "#6b4c0c", court: "Mvts", l: "Tracer les mouvements", d: "Délimiter les mouvements sur le texte, avec leurs premiers et derniers mots." },
+      { a: 300, b: 1020, tete: true, l: "Étude du texte (12 min)", d: "Temps réparti entre les mouvements selon leur longueur." }]
+      .concat(etudes, [{ a: 1020, b: 1200, c: "#555E78", court: "Intro / concl.", l: "Introduction et conclusion", d: "Ne pas rédiger : noter des idées (contexte, situation du texte, projet de lecture, plan ; bilan, ouverture)." },
+      { a: 1200, b: 1380, c: "#1B7059", court: "Relecture", l: "Relecture", d: "Relire le brouillon, vérifier le plan et les citations." }]);
+    $("#prorata").textContent = "Calcul : 12 min × nombre de vers du mouvement ÷ " + nbv + " vers. " + etudes.map(function (x, i) { return "Mouvement " + (i + 1) + " : 12 × " + x.len + " ÷ " + nbv + " ≈ " + mmss(x.b - x.a); }).join(" · ") + ".";
+    var segs = ETAPES.filter(function (x) { return !x.tete; });
+    $("#seg").innerHTML = segs.map(function (x) { return '<div style="width:' + ((x.b - x.a) / TOTAL * 100) + '%;background:' + x.c + '" title="' + x.l + '">' + x.court + '</div>'; }).join("") + '<i id="cur"></i>';
+    var reste = TOTAL;
+    function horloge() {
+      var el = TOTAL - reste; $("#clock").textContent = ("0" + mmss(reste)).slice(-5);
+      $("#cur").style.left = "calc(" + (el / TOTAL * 100) + "% - 1px)";
+      var cur = segs.filter(function (x) { return el >= x.a && el < x.b; })[0];
+      if (el > 0 && cur) { $("#nowLab").textContent = cur.l; $("#nowLeft").textContent = "Reste " + mmss(cur.b - el) + " pour cette étape"; }
+      else if (reste === 0) { $("#nowLab").textContent = "Temps écoulé : place à l'oral !"; $("#nowLeft").textContent = ""; }
+      $("#steps").innerHTML = ETAPES.map(function (x) { var on = el > 0 && el >= x.a && el < x.b, fait = el >= x.b; return '<li class="' + (x.sub ? "sub " : "") + (on ? "now " : "") + (fait ? "fait" : "") + '"><b>' + mmss(x.a) + " – " + mmss(x.b) + "</b><span>" + x.l + "<small>" + x.d + "</small></span></li>"; }).join("");
+    }
+    $("#go").onclick = function () {
+      if (reste === 0) return;
+      if (tick) { clearInterval(tick); tick = null; this.textContent = "Reprendre"; return; }
+      var b = this; b.textContent = "Pause";
+      tick = setInterval(function () { reste--; if (reste <= 0) { reste = 0; clearInterval(tick); tick = null; b.textContent = "Terminé"; } horloge(); }, 1000); horloge();
+    };
+    $("#stop").onclick = function () { clearInterval(tick); tick = null; reste = TOTAL; $("#go").textContent = "Démarrer"; $("#nowLab").textContent = "Prêt ? Le texte nu et une feuille de brouillon seulement."; $("#nowLeft").textContent = ""; horloge(); };
+    horloge();
+
+    /* Onglets */
+    function montrer(o) {
+      [].forEach.call(app.querySelectorAll(".onglets button"), function (b) { if (b.dataset.o === o) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+      ["fiche", "nu", "oral"].forEach(function (x) { $("#o-" + x).hidden = x !== o; });
+    }
+    [].forEach.call(app.querySelectorAll(".onglets button"), function (b) { b.addEventListener("click", function () { montrer(b.dataset.o); }); });
+    montrer(onglet || "fiche");
+  };
+})();

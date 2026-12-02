@@ -87,7 +87,9 @@ function vueSection(sec) {
     var f = faits(sec, m), t = m.etapes.length;
     html += '<li data-num="' + (i + 1) + '" class="' + (f === t ? "fini" : f ? "encours" : "") + '"><a href="#' + cle(sec, m) + '"><em>' + f + " / " + t + "</em><b>" + m.titre + "</b><span>" + m.resume + "</span></a></li>";
   });
-  app.innerHTML = html + "</ol>";
+  html += "</ol>";
+  if (sec.id === "oral" && typeof blocTextesOral === "function") html += blocTextesOral();
+  app.innerHTML = html;
   majEntete(sec.id);
 }
 
@@ -290,6 +292,7 @@ function route() {
   var sec = SITE.filter(function (s) { return s.id === h; })[0];
   if (sec) { if (sec.lexique) vueLexique(sec); else vueSection(sec); }
   else if (MODS[h]) vueModule(MODS[h].sec, MODS[h].mod);
+  else if (typeof TEXTE_PAR_ID !== "undefined" && TEXTE_PAR_ID[h]) { vueTexte(app, TEXTE_PAR_ID[h]); majEntete("oral"); }
   else vueAccueil();
   window.scrollTo(0, 0);
   var h1 = app.querySelector("h1"); if (h1) h1.focus({ preventScroll: true });
