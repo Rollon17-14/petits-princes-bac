@@ -9,6 +9,34 @@ var SEQUENCES = [
 ];
 var TEXTES = [
   {
+    id: "texte-1", seq: 1, num: 1, titre: "« La charrette »", auteur: "Chrétien de Troyes", prose: true,
+    source: "<i>Le Chevalier de la charrette</i> (XII<sup>e</sup> siècle) · roman courtois, texte en traduction",
+    essentiel: [
+      ["Projet de lecture", "En quoi ce passage met-il en scène la naissance d'un amour absolu, qui s'impose contre toute raison et renverse toutes les valeurs du monde chevaleresque ?"],
+      ["Situation", "Tout début du roman : le chevalier inconnu (Lancelot), qui a perdu sa monture, rejoint à pied une charrette conduite par un nain. C'est le premier épisode de la légende de Lancelot."],
+      ["Fil rouge", "La charrette = une mort sociale → le marché du nain → l'hésitation fautive → Amour l'emporte sur Raison : tout l'honneur construit au début s'efface en une phrase."],
+      ["Conclusion", "Un amour absolu qui triomphe de l'honneur et de la raison, geste fondateur de l'identité du chevalier. Ouverture : Gauvain refusera de monter dans la charrette ; faut-il, pour aimer, perdre toute mesure ?"]
+    ],
+    mouvements: [
+      { de: 1, a: 10, debut: "« On se servait alors des charrettes »", fin: "« de peur qu'il ne t'arrive malheur. »", titre: "L'infamie de la charrette", parties: [
+        ["a) La digression du narrateur", [["imparfait de description + présent d'énonciation", "« On se servait alors des charrettes comme aujourd'hui on se sert des piloris »", [1]], ["comparaison + hyperbole numérique", "« trois mille », « il n'y en avait qu'une »", [2]]]],
+        ["b) Les condamnés à la charrette", [["accumulation, gradation de la faute", "« les gens convaincus de meurtre ou de vol […] les brigands et voleurs de grand chemin »", [3, 4, 5]], ["champ lexical de l'exclusion + gradation : une mort sociale", "« déshonoré, interdit d'audience à la cour, et privé de toute marque d'estime »", [6, 7]]]],
+        ["c) Le dicton populaire", [["dicton à l'impératif, discours direct, geste sacré", "« signe-toi et souviens-toi de Dieu »", [8, 9, 10]]]]] },
+      { de: 11, a: 18, debut: "« Le chevalier qui s'avançait »", fin: "« ce qu'est devenue la reine. »", titre: "La rencontre avec le nain", parties: [
+        ["a) La reprise du récit", [["passé simple, verbes d'action", "« rejoignit », « aperçut », « dit »", [11, 12, 13]], ["complément de manière : un chevalier diminué", "« à pied et sans lance »", [11]]]],
+        ["b) Le dialogue avec le nain", [["supplique, invocation religieuse", "« Nain, pour Dieu, dis-moi »", [14]], ["terme péjoratif, antithèse avec sa position dominante", "« une sale engeance »", [15]], ["discours direct, structure conditionnelle : un marché", "« Si tu veux […] monter sur la charrette […], tu pourras savoir »", [17, 18]]]]] },
+      { de: 19, a: 20, debut: "« Sur le moment »", fin: "« il le regrettera un jour. »", titre: "L'hésitation et le jugement du narrateur", parties: [
+        ["", [["passé composé : le narrateur commente", "« a poursuivi », « a eu tort »", [19]], ["répétition, insistance presque orale", "« il a eu tort, tort d'avoir honte »", [19, 20]], ["prolepse au futur, connivence avec le lecteur", "« il le regrettera un jour »", [20]]]]] },
+      { de: 21, a: 26, debut: "« Mais Raison »", fin: "« la volonté d'Amour. »", titre: "Le débat allégorique entre Raison et Amour", parties: [
+        ["a) Un débat intérieur", [["présent de narration", "« dit », « exhorte », « saute »", [21, 24, 25]], ["personnification, psychomachie", "« Raison, qui s'oppose à Amour »", [21]]]],
+        ["b) L'opposition Raison / Amour", [["antithèse de lieu", "« pas du cœur mais de la bouche » / « enfermé dans le cœur »", [23, 24]], ["antithèse des verbes : contrainte / incitation", "« enseignant de ne rien faire » / « l'exhorte et l'invite »", [22, 24]], ["le verbe « ose » annonce la défaite de Raison", "« ce discours que Raison ose lui tenir »", [23]]]],
+        ["c) La victoire d'Amour", [["chute syntaxique brève, verbe d'action", "« Amour le veut, alors il y saute »", [25]], ["lexique de la souveraineté féodale", "« l'ordre et la volonté d'Amour »", [26]]]]] }
+    ],
+    numeros: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25],
+    alineas: [11, 14, 15, 17, 19],
+    vers: ["« On se servait alors des charrettes comme aujourd'hui on se sert des piloris, et dans", "chaque bonne ville où l'on en compte maintenant trois mille, il n'y en avait qu'une en ce", "temps-là, et elle était utilisée également, comme aujourd'hui le pilori, pour les gens", "convaincus de meurtre ou de vol, pour ceux qui avaient perdu un combat judiciaire,", "pour les brigands et voleurs de grand chemin : tout repris de justice était placé sur la", "charrette et promené par toutes les rues ; dès lors il était déshonoré, interdit d'audience", "à la cour, et privé de toute marque d'estime et de sympathie. Parce que les charrettes", "de ce temps-là étaient ainsi terriblement mal famées, on commença à dire : « Quand", "charrette verras et rencontreras, signe-toi et souviens-toi de Dieu, de peur qu'il ne", "t'arrive malheur. »", "Le chevalier qui s'avançait à pied et sans lance rejoignit la charrette", "où il aperçut un nain assis sur le brancard. Il tenait à la main, en bon charretier, une", "longue baguette. Alors le chevalier dit au nain :", "« Nain, pour Dieu, dis-moi donc si tu as vu passer par ici ma dame la reine. »", "Le nain – une sale engeance ! –, le misérable, refusa de lui en donner des", "nouvelles.", "« Si tu veux, dit-il, monter sur la charrette que je conduis, tu pourras savoir d'ici", "demain ce qu'est devenue la reine. »", "Sur le moment, le chevalier a poursuivi sa route sans y monter ; il a eu tort, tort", "d'avoir honte et de ne pas aussitôt sauter dans la charrette, car il le regrettera un jour.", "Mais Raison, qui s'oppose à Amour, lui dit de ne pas monter, le retenant et lui", "enseignant de ne rien faire ni entreprendre qui puisse lui apporter honte ou reproche.", "Ce n'est pas du cœur mais de la bouche que vient ce discours que Raison ose lui tenir.", "Mais Amour, enfermé dans le cœur, l'exhorte et l'invite à monter tout de suite dans la", "charrette. Amour le veut, alors il y saute ; il n'a plus peur de la honte, puisque c'est", "l'ordre et la volonté d'Amour. »"]
+  },
+  {
     id: "texte-5", seq: 2, num: 5, titre: "« Le Mal »", auteur: "Arthur Rimbaud",
     source: "<i>Cahier de Douai</i> (1870) · sonnet en alexandrins",
     essentiel: [
@@ -61,7 +89,12 @@ var vueTexte = (function () {
     var id = 0, m0 = mem[t.id] || (mem[t.id] = {});
     function cache(inner) { var k = "c" + (id++); return '<span class="carte"><button type="button" class="cache masque" data-k="' + k + '">' + inner + '</button><span class="note-r"><button type="button" class="oui">Je savais</button><button type="button" class="non">À revoir</button></span></span>'; }
     function proc(p) { return '<span class="lab">' + p[0] + ' : </span><span class="cit">' + p[1] + '</span>'; }
-    var nbv = t.vers.length;
+    var nbv = t.vers.length, P = !!t.prose, U = P ? "l. " : "v. ", UN = P ? "ligne" : "vers";
+    var numero = function (i) { return t.numeros ? t.numeros[i - 1] : i; };
+    var bornes = function (m) { var a = numero(m.de), b = numero(m.a); return U + a + (a === b ? "" : "-" + b); };
+    var mots = function (i) { return t.vers[i - 1].split(/\s+/).filter(function (w) { return /[\wÀ-ÿœ]/.test(w); }).length; };
+    var taille = function (m) { var n = 0; for (var i = m.de; i <= m.a; i++) n += P ? mots(i) : 1; return n; };
+    var total = 0; for (var i = 1; i <= nbv; i++) total += P ? mots(i) : 1;
     app.innerHTML = '<p class="fil"><a href="#oral">← L\'oral</a></p>' +
       '<p class="surtitre">Séquence ' + t.seq + ' · texte ' + t.num + ' sur 16</p><h1 tabindex="-1">' + t.titre + ', ' + t.auteur + '</h1><p class="muet">' + t.source + '</p>' +
       '<div class="pastilles onglets" role="tablist"><button type="button" data-o="fiche">Fiche à trous</button><button type="button" data-o="nu">Texte nu</button><button type="button" data-o="oral">Oral blanc 23 min</button></div>' +
@@ -69,10 +102,10 @@ var vueTexte = (function () {
         '<p>Récite à voix haute, puis touche une case pour vérifier et dis si tu savais.</p><h3>L\'essentiel</h3><div class="ess">' +
         t.essentiel.map(function (x) { return '<p><span class="lab">' + x[0] + ' : </span>' + cache(x[1]) + '</p>'; }).join("") + '</div><h3>Le plan</h3><div class="mvts">' +
         t.mouvements.map(function (m, i) {
-          return '<div class="mvt"><div class="mvt-tete"><b>Mouvement ' + (i + 1) + '</b><span>v. ' + m.de + '-' + m.a + '</span></div><div class="mvt-corps"><p><span class="k">début</span>' + cache('<span class="cit">' + m.debut + '</span>') + ' <span class="k">fin</span>' + cache('<span class="cit">' + m.fin + '</span>') + '</p><p class="mvt-titre">' + cache(m.titre) + '</p>' +
+          return '<div class="mvt"><div class="mvt-tete"><b>Mouvement ' + (i + 1) + '</b><span>' + bornes(m) + '</span></div><div class="mvt-corps"><p><span class="k">début</span>' + cache('<span class="cit">' + m.debut + '</span>') + ' <span class="k">fin</span>' + cache('<span class="cit">' + m.fin + '</span>') + '</p><p class="mvt-titre">' + cache(m.titre) + '</p>' +
             m.parties.map(function (pa) { return (pa[0] ? '<p class="sp">' + cache(pa[0]) + '</p>' : '') + pa[1].map(function (p) { return '<p class="pr">' + cache(proc(p)) + '</p>'; }).join(""); }).join("") + '</div></div>';
         }).join("") + '</div></section>' +
-      '<section class="etape" id="o-nu" hidden><div class="nu-grille"><div class="texte nu" id="poeme"></div><div><aside class="cle"><p><strong>1. Découpe le texte.</strong> Touche l\'espace entre deux vers pour y placer une coupure de mouvement, puis vérifie.</p><div class="actions" style="margin-top:.6rem"><button class="btn" type="button" id="verif">Vérifier</button><button class="btn second" type="button" id="eff">Effacer</button></div><p id="res" style="margin-top:.6rem;font-weight:700"></p></aside><aside class="astuce"><p><strong>2. Retrouve les procédés.</strong> Touche un vers, nomme d\'abord le procédé à voix haute, puis touche la case pour vérifier.</p></aside></div></div></section>' +
+      '<section class="etape" id="o-nu" hidden><div class="nu-grille' + (P ? ' prose' : '') + '"><div class="texte nu" id="poeme"></div><div class="nu-aides"><aside class="cle"><p><strong>1. Découpe le texte.</strong> Touche l\'espace entre deux ' + (P ? 'lignes' : 'vers') + ' pour y placer une coupure de mouvement, puis vérifie.</p><div class="actions" style="margin-top:.6rem"><button class="btn" type="button" id="verif">Vérifier</button><button class="btn second" type="button" id="eff">Effacer</button></div><p id="res" style="margin-top:.6rem;font-weight:700"></p></aside><aside class="astuce"><p><strong>2. Retrouve les procédés.</strong> Touche ' + (P ? 'une ligne' : 'un vers') + ', nomme d\'abord le procédé à voix haute, puis touche la case pour vérifier.</p></aside></div></div></section>' +
       '<section class="etape" id="o-oral" hidden><p class="genre">Préparation du brouillon · 23 minutes</p><div class="chrono-oral"><output id="clock">23:00</output><div><b id="nowLab">Prêt ? Le texte nu et une feuille de brouillon seulement.</b><span class="muet" id="nowLeft"></span></div></div><div class="seg" id="seg"></div><div class="actions"><button class="btn" type="button" id="go">Démarrer</button><button class="btn second" type="button" id="stop">Remettre à zéro</button></div><ol class="etapes-oral" id="steps"></ol><p class="muet" id="prorata"></p></section>';
     var $ = function (s) { return app.querySelector(s); };
 
@@ -106,8 +139,9 @@ var vueTexte = (function () {
           if (verifie) { var k = CUTS.indexOf(v - 1); if (k >= 0) { cls = "gap coupe " + (c ? "bon" : "manque"); tag = "Mvt " + (k + 2) + " : " + t.mouvements[k + 1].titre; } else if (c) { cls += " faux"; tag = "coupure en trop"; } }
           h += '<div class="' + cls + '" data-g="' + (v - 1) + '"><span>' + tag + '</span></div>';
         }
-        h += '<span class="v ligne" data-v="' + v + '">' + l + '</span>';
-        if (t.strophes.indexOf(v) >= 0) h += '<span class="str"></span>';
+        var nn = numero(v), dup = v > 1 && numero(v - 1) === nn;
+        h += '<span class="v ligne' + (t.alineas && t.alineas.indexOf(v) >= 0 ? ' alinea' : '') + '" data-v="' + v + '" data-n="' + (dup ? '' : nn) + '">' + l + '</span>';
+        if ((t.strophes || []).indexOf(v) >= 0) h += '<span class="str"></span>';
       });
       $("#poeme").innerHTML = h;
     }
@@ -122,7 +156,7 @@ var vueTexte = (function () {
         [].forEach.call(app.querySelectorAll(".inl"), function (x) { x.remove(); });
         var list = PROCS.filter(function (p) { return p[2].indexOf(v) >= 0; });
         var box = document.createElement("div"); box.className = "inl";
-        box.innerHTML = list.length ? '<p class="muet">' + list.length + ' procédé' + (list.length > 1 ? 's' : '') + ' à retrouver sur ce vers :</p>' + list.map(function (p) { return '<p><button type="button" class="cache masque">' + proc(p) + '</button></p>'; }).join("") : '<p class="muet">Pas de procédé clé de la fiche sur ce vers.</p>';
+        box.innerHTML = list.length ? '<p class="muet">' + list.length + ' procédé' + (list.length > 1 ? 's' : '') + ' à retrouver sur ' + (P ? 'cette ligne' : 'ce vers') + ' :</p>' + list.map(function (p) { return '<p><button type="button" class="cache masque">' + proc(p) + '</button></p>'; }).join("") : '<p class="muet">Pas de procédé clé de la fiche sur ' + (P ? 'cette ligne' : 'ce vers') + '.</p>';
         ln.after(box);
       }
     });
@@ -134,20 +168,20 @@ var vueTexte = (function () {
     $("#eff").onclick = function () { cuts = {}; verifie = false; $("#res").textContent = ""; poeme(); };
     poeme();
 
-    /* Oral blanc : 23 min, étude (12 min) au prorata du nombre de vers */
+    /* Oral blanc : 23 min, étude (12 min) au prorata de la longueur (vers, ou mots pour la prose) */
     var TOTAL = 1380, S0 = 300, ST = 720, acc = S0;
     var etudes = t.mouvements.map(function (m, i) {
-      var len = m.a - m.de + 1, d = Math.round(ST * len / nbv / 10) * 10, e = { a: acc, b: i === t.mouvements.length - 1 ? S0 + ST : acc + d, sub: true, c: "#3d6d9e", court: "M" + (i + 1), len: len,
-        l: "Mouvement " + (i + 1) + " (v. " + m.de + "-" + m.a + ", " + len + " vers sur " + nbv + ")",
+      var len = taille(m), d = Math.round(ST * len / total / 10) * 10, e = { a: acc, b: i === t.mouvements.length - 1 ? S0 + ST : acc + d, sub: true, c: "#3d6d9e", court: "M" + (i + 1), len: len,
+        l: "Mouvement " + (i + 1) + " (" + bornes(m) + ", " + (P ? Math.round(100 * len / total) + " % du texte" : len + " vers sur " + total) + ")",
         d: "Retrouver les procédés et les citations, noter les sous-parties" + (m.parties.filter(function (p) { return p[0]; }).length ? " : " + m.parties.map(function (p) { return p[0]; }).filter(Boolean).join(" ; ") : "") + "." };
       acc = e.b; return e;
     });
-    var ETAPES = [{ a: 0, b: 180, c: "#9A6B00", court: "Lecture", l: "Lire et chercher la problématique", d: "Lire le texte pour préparer la lecture expressive, poser des repères de versification, retrouver le projet de lecture." },
+    var ETAPES = [{ a: 0, b: 180, c: "#9A6B00", court: "Lecture", l: "Lire et chercher la problématique", d: "Lire le texte pour préparer la lecture expressive, " + (P ? "repérer la ponctuation et les paragraphes" : "poser des repères de versification") + ", retrouver le projet de lecture." },
       { a: 180, b: 300, c: "#6b4c0c", court: "Mvts", l: "Tracer les mouvements", d: "Délimiter les mouvements sur le texte, avec leurs premiers et derniers mots." },
       { a: 300, b: 1020, tete: true, l: "Étude du texte (12 min)", d: "Temps réparti entre les mouvements selon leur longueur." }]
       .concat(etudes, [{ a: 1020, b: 1200, c: "#555E78", court: "Intro / concl.", l: "Introduction et conclusion", d: "Ne pas rédiger : noter des idées (contexte, situation du texte, projet de lecture, plan ; bilan, ouverture)." },
       { a: 1200, b: 1380, c: "#1B7059", court: "Relecture", l: "Relecture", d: "Relire le brouillon, vérifier le plan et les citations." }]);
-    $("#prorata").textContent = "Calcul : 12 min × nombre de vers du mouvement ÷ " + nbv + " vers. " + etudes.map(function (x, i) { return "Mouvement " + (i + 1) + " : 12 × " + x.len + " ÷ " + nbv + " ≈ " + mmss(x.b - x.a); }).join(" · ") + ".";
+    $("#prorata").textContent = (P ? "Calcul : 12 min × nombre de mots du mouvement ÷ " + total + " mots (en prose, on compte les mots, car les lignes n'ont pas toutes la même longueur). " : "Calcul : 12 min × nombre de vers du mouvement ÷ " + total + " vers. ") + etudes.map(function (x, i) { return "Mouvement " + (i + 1) + " : 12 × " + x.len + " ÷ " + total + " ≈ " + mmss(x.b - x.a); }).join(" · ") + ".";
     var segs = ETAPES.filter(function (x) { return !x.tete; });
     $("#seg").innerHTML = segs.map(function (x) { return '<div style="width:' + ((x.b - x.a) / TOTAL * 100) + '%;background:' + x.c + '" title="' + x.l + '">' + x.court + '</div>'; }).join("") + '<i id="cur"></i>';
     var reste = TOTAL;
