@@ -223,7 +223,7 @@ dl.lexique dd i { color: var(--encre2); }
 .texte.nu .v::before { content: none; }
 .texte.nu { counter-reset: none; }
 .texte.nu .ligne { cursor: pointer; border-radius: 6px; padding-left: 2.2rem; }
-.texte.nu .ligne::after { content: attr(data-v); position: absolute; left: .2rem; top: .35em; font: .75rem var(--texte); color: var(--encre2); }
+.texte.nu .ligne::after { content: attr(data-n); position: absolute; left: .2rem; top: .35em; font: .75rem var(--texte); color: var(--encre2); }
 .texte.nu .ligne:hover, .texte.nu .ligne.sel { background: var(--or-pale); }
 .gap { height: 12px; display: flex; align-items: center; padding-left: 2.2rem; cursor: pointer; font: 700 .8rem var(--texte); }
 .gap::after { content: ""; flex: 1; border-top: 1px dashed transparent; }
@@ -251,3 +251,7 @@ dl.lexique dd i { color: var(--encre2); }
 .etapes-oral li.now span { color: var(--bleu); font-weight: 700; }
 .etapes-oral li.fait { opacity: .55; }
 .etapes-oral li.now small { font-weight: 400; }
+.texte.nu .ligne.alinea { text-indent: 1.5em; }
+.nu-grille.prose { grid-template-columns: 1fr; }
+.nu-grille.prose .nu-aides { order: -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 1rem; }
+.nu-grille.prose .texte.nu { font-size: 1rem; }
