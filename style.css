@@ -252,6 +252,11 @@ dl.lexique dd i { color: var(--encre2); }
 .etapes-oral li.fait { opacity: .55; }
 .etapes-oral li.now small { font-weight: 400; }
 .texte.nu .ligne.alinea { text-indent: 1.5em; }
-.nu-grille.prose { grid-template-columns: 1fr; }
-.nu-grille.prose .nu-aides { order: -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 1rem; }
-.nu-grille.prose .texte.nu { font-size: 1rem; }
+.nu-grille { grid-template-columns: 1fr; }
+.nu-grille .nu-aides { order: -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 1rem; }
+.texte.nu { font-size: 1rem; }
+/* Poésie : un vers = une ligne, jamais renvoyé à la ligne ; police réduite sur petit écran, défilement horizontal en dernier recours */
+.texte.nu.vers { font-size: 1.08rem; overflow-x: auto; }
+@media (max-width: 600px) { #o-nu.etape { padding: .7rem .3rem; } .texte.nu.vers { padding-left: .3rem; padding-right: .2rem; } .texte.nu.vers .ligne, .texte.nu.vers .gap { padding-left: 1.4rem; } .texte.nu.vers .inl { margin-left: 1.4rem; } }
+.texte.nu.vers .ligne { white-space: nowrap; }
+.texte.nu.vers .inl { white-space: normal; }
