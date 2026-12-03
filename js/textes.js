@@ -105,7 +105,7 @@ var vueTexte = (function () {
           return '<div class="mvt"><div class="mvt-tete"><b>Mouvement ' + (i + 1) + '</b><span>' + bornes(m) + '</span></div><div class="mvt-corps"><p><span class="k">début</span>' + cache('<span class="cit">' + m.debut + '</span>') + ' <span class="k">fin</span>' + cache('<span class="cit">' + m.fin + '</span>') + '</p><p class="mvt-titre">' + cache(m.titre) + '</p>' +
             m.parties.map(function (pa) { return (pa[0] ? '<p class="sp">' + cache(pa[0]) + '</p>' : '') + pa[1].map(function (p) { return '<p class="pr">' + cache(proc(p)) + '</p>'; }).join(""); }).join("") + '</div></div>';
         }).join("") + '</div></section>' +
-      '<section class="etape" id="o-nu" hidden><div class="nu-grille' + (P ? ' prose' : '') + '"><div class="texte nu" id="poeme"></div><div class="nu-aides"><aside class="cle"><p><strong>1. Découpe le texte.</strong> Touche l\'espace entre deux ' + (P ? 'lignes' : 'vers') + ' pour y placer une coupure de mouvement, puis vérifie.</p><div class="actions" style="margin-top:.6rem"><button class="btn" type="button" id="verif">Vérifier</button><button class="btn second" type="button" id="eff">Effacer</button></div><p id="res" style="margin-top:.6rem;font-weight:700"></p></aside><aside class="astuce"><p><strong>2. Retrouve les procédés.</strong> Touche ' + (P ? 'une ligne' : 'un vers') + ', nomme d\'abord le procédé à voix haute, puis touche la case pour vérifier.</p></aside></div></div></section>' +
+      '<section class="etape" id="o-nu" hidden><div class="nu-grille"><div class="texte nu' + (P ? '' : ' vers') + '" id="poeme"></div><div class="nu-aides"><aside class="cle"><p><strong>1. Découpe le texte.</strong> Touche l\'espace entre deux ' + (P ? 'lignes' : 'vers') + ' pour y placer une coupure de mouvement, puis vérifie.</p><div class="actions" style="margin-top:.6rem"><button class="btn" type="button" id="verif">Vérifier</button><button class="btn second" type="button" id="eff">Effacer</button></div><p id="res" style="margin-top:.6rem;font-weight:700"></p></aside><aside class="astuce"><p><strong>2. Retrouve les procédés.</strong> Touche ' + (P ? 'une ligne' : 'un vers') + ', nomme d\'abord le procédé à voix haute, puis touche la case pour vérifier.</p></aside></div></div></section>' +
       '<section class="etape" id="o-oral" hidden><p class="genre">Préparation du brouillon · 23 minutes</p><div class="chrono-oral"><output id="clock">23:00</output><div><b id="nowLab">Prêt ? Le texte nu et une feuille de brouillon seulement.</b><span class="muet" id="nowLeft"></span></div></div><div class="seg" id="seg"></div><div class="actions"><button class="btn" type="button" id="go">Démarrer</button><button class="btn second" type="button" id="stop">Remettre à zéro</button></div><ol class="etapes-oral" id="steps"></ol><p class="muet" id="prorata"></p></section>';
     var $ = function (s) { return app.querySelector(s); };
 
@@ -144,7 +144,16 @@ var vueTexte = (function () {
         if ((t.strophes || []).indexOf(v) >= 0) h += '<span class="str"></span>';
       });
       $("#poeme").innerHTML = h;
+      ajuster();
     }
+    /* Poésie : réduire la police jusqu'à ce que le vers le plus long tienne sur une ligne (11 px au minimum, puis défilement horizontal) */
+    function ajuster() {
+      var pm = $("#poeme"); if (P || !pm || pm.offsetParent === null) return;
+      pm.style.fontSize = "";
+      var fs = parseFloat(getComputedStyle(pm).fontSize);
+      while (pm.scrollWidth > pm.clientWidth && fs > 11) { fs -= 0.25; pm.style.fontSize = fs + "px"; }
+    }
+    window.addEventListener("resize", ajuster);
     $("#poeme").addEventListener("click", function (e) {
       var g = e.target.closest(".gap[data-g]");
       if (g) { var n = +g.dataset.g; if (cuts[n]) delete cuts[n]; else cuts[n] = 1; verifie = false; $("#res").textContent = ""; poeme(); return; }
@@ -205,7 +214,7 @@ var vueTexte = (function () {
     /* Onglets */
     function montrer(o) {
       [].forEach.call(app.querySelectorAll(".onglets button"), function (b) { if (b.dataset.o === o) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
-      ["fiche", "nu", "oral"].forEach(function (x) { $("#o-" + x).hidden = x !== o; });
+      ["fiche", "nu", "oral"].forEach(function (x) { $("#o-" + x).hidden = x !== o; }); if (o === "nu") ajuster();
     }
     [].forEach.call(app.querySelectorAll(".onglets button"), function (b) { b.addEventListener("click", function () { montrer(b.dataset.o); }); });
     montrer(onglet || "fiche");
