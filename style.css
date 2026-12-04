@@ -260,3 +260,7 @@ dl.lexique dd i { color: var(--encre2); }
 @media (max-width: 600px) { #o-nu.etape { padding: .7rem .3rem; } .texte.nu.vers { padding-left: .3rem; padding-right: .2rem; } .texte.nu.vers .ligne, .texte.nu.vers .gap { padding-left: 1.4rem; } .texte.nu.vers .inl { margin-left: 1.4rem; } }
 .texte.nu.vers .ligne { white-space: nowrap; }
 .texte.nu.vers .inl { white-space: normal; }
+.texte.nu.une-ligne .ligne { white-space: nowrap; }
+.texte.nu.une-ligne .inl { white-space: normal; }
+.nu-grille > * { min-width: 0; }
+.texte.nu.une-ligne { overflow-x: auto; }

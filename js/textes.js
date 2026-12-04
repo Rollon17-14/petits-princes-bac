@@ -37,6 +37,36 @@ var TEXTES = [
     vers: ["« On se servait alors des charrettes comme aujourd'hui on se sert des piloris, et dans", "chaque bonne ville où l'on en compte maintenant trois mille, il n'y en avait qu'une en ce", "temps-là, et elle était utilisée également, comme aujourd'hui le pilori, pour les gens", "convaincus de meurtre ou de vol, pour ceux qui avaient perdu un combat judiciaire,", "pour les brigands et voleurs de grand chemin : tout repris de justice était placé sur la", "charrette et promené par toutes les rues ; dès lors il était déshonoré, interdit d'audience", "à la cour, et privé de toute marque d'estime et de sympathie. Parce que les charrettes", "de ce temps-là étaient ainsi terriblement mal famées, on commença à dire : « Quand", "charrette verras et rencontreras, signe-toi et souviens-toi de Dieu, de peur qu'il ne", "t'arrive malheur. »", "Le chevalier qui s'avançait à pied et sans lance rejoignit la charrette", "où il aperçut un nain assis sur le brancard. Il tenait à la main, en bon charretier, une", "longue baguette. Alors le chevalier dit au nain :", "« Nain, pour Dieu, dis-moi donc si tu as vu passer par ici ma dame la reine. »", "Le nain – une sale engeance ! –, le misérable, refusa de lui en donner des", "nouvelles.", "« Si tu veux, dit-il, monter sur la charrette que je conduis, tu pourras savoir d'ici", "demain ce qu'est devenue la reine. »", "Sur le moment, le chevalier a poursuivi sa route sans y monter ; il a eu tort, tort", "d'avoir honte et de ne pas aussitôt sauter dans la charrette, car il le regrettera un jour.", "Mais Raison, qui s'oppose à Amour, lui dit de ne pas monter, le retenant et lui", "enseignant de ne rien faire ni entreprendre qui puisse lui apporter honte ou reproche.", "Ce n'est pas du cœur mais de la bouche que vient ce discours que Raison ose lui tenir.", "Mais Amour, enfermé dans le cœur, l'exhorte et l'invite à monter tout de suite dans la", "charrette. Amour le veut, alors il y saute ; il n'a plus peur de la honte, puisque c'est", "l'ordre et la volonté d'Amour. »"]
   },
   {
+    id: "texte-2", seq: 1, num: 2, titre: "« La nuit d'amour »", auteur: "Chrétien de Troyes", prose: true,
+    source: "<i>Le Chevalier de la charrette</i> (XII<sup>e</sup> siècle) · roman courtois, texte en traduction",
+    essentiel: [
+      ["Projet de lecture", "En quoi ce récit de la nuit d'amour fait-il de l'union charnelle des amants une expérience à la fois sacrée et douloureuse, où l'amour se révèle une force absolue qui dépasse le corps lui-même ?"],
+      ["Situation", "Guenièvre, délivrée, a donné rendez-vous à Lancelot la nuit, à la fenêtre de sa chambre. Il arrache les barreaux pour la rejoindre : l'union des amants, puis leur séparation à l'aube."],
+      ["Fil rouge", "Le sang encadre le texte : la blessure ignorée → l'adoration et l'union sacrée, que le conte tait → le martyre de l'aube et les draps tachés : le corps avoue ce que le conte refuse de dire."],
+      ["Conclusion", "Un amour à la fois charnel et sacré, comblé et douloureux, absolu et contraint au secret. Ouverture : Méléagant découvrira les draps tachés et accusera Keu d'adultère."]
+    ],
+    mouvements: [
+      { de: 1, a: 8, debut: "« Alors la reine s'éloigne »", fin: "« il arrive au lit de la reine. »", titre: "L'épreuve du franchissement", parties: [
+        ["a) L'effort physique de Lancelot", [["accumulation et gradation de verbes d'action", "« Il saisit les barreaux, les secoue, les tire […] les arrache »", [2, 3]], ["pronom « les » répété : un véritable combat, au service de l'amour", "« les secoue, les tire […] les fait plier et les arrache »", [2]]]],
+        ["b) La blessure ignorée", [["vocabulaire anatomique, verbes pronominaux", "« il se fit une entaille à la première phalange », « il se trancha »", [3, 4, 5]], ["double négation + antithèse corps / esprit", "« ni des gouttes de sang […], ni d'aucune blessure il n'a conscience »", [5, 6]]]],
+        ["c) La légèreté paradoxale du franchissement", [["litote, « et pourtant », deux adverbes accolés", "« loin d'être basse, et pourtant […] très rapidement et lestement »", [6, 7]], ["répétition de « lit » : l'espace se resserre vers l'intime", "« Keu endormi dans son lit […] au lit de la reine »", [7, 8]]]]] },
+      { de: 9, a: 23, debut: "« Il reste en adoration »", fin: "« garde le silence et le secret. »", titre: "L'union sacrée des amants", parties: [
+        ["a) La sacralisation de la reine", [["champ lexical religieux, gérondif, superlatif", "« en adoration en s'inclinant », « le corps saint auquel il croit le plus »", [9, 10]]]],
+        ["b) L'accueil réciproque des amants", [["gradation de trois verbes : la reine prend l'initiative", "« lui tend les bras, les passe autour de lui, et puis le serre »", [10, 11]], ["parallélisme, chiasme des pronoms : la fusion", "« il la tient entre ses bras comme elle le tient entre les siens »", [18, 19]]]],
+        ["c) Amour, puissance souveraine et disproportionnée", [["allégorie (majuscule), personnification, anaphore", "« c'est Amour et son cœur qui lui dictent sa conduite »", [12, 13]], ["hyperbole chiffrée, asymétrie de la fin'amor", "« un amour cent mille fois plus grand »", [14]], ["antithèse", "« Amour a repris force » / « une pauvre image »", [15, 16, 17]], ["adverbe « Maintenant », formule de plénitude", "« Maintenant Lancelot a tout ce qu'il veut »", [17]]]],
+        ["d) Le jeu des amants et l'ineffable", [["euphémisme, anaphore de « ce jeu », assonance en [i]", "« Ce jeu lui est si doux et si bon, ce jeu des baisers, ce jeu des sens »", [19]], ["consécutive hyperbolique, répétition de « jamais »", "« une joie si merveilleuse qu'on n'en a jamais entendu décrire, jamais connu de semblable »", [20]]]],
+        ["e) Le silence du conte", [["irruption du « moi », prétérition", "« Mais quant à moi je n'en dirai pas davantage »", [21]], ["hendiadyn : le secret, valeur courtoise", "« le conte garde le silence et le secret »", [22, 23]]]]] },
+      { de: 24, a: 30, debut: "« Lancelot eut beaucoup de joie »", fin: "« le sang qui est tombé de ses doigts. »", titre: "Le martyre de la séparation", parties: [
+        ["a) La rupture de l'aube", [["« Mais », jour personnifié : le topos de l'aube", "« Mais le jour arriva à son grand regret »", [25]]]],
+        ["b) Le martyre amoureux", [["paronomase martyr / martyre, champ lexical religieux", "« un vrai martyr […] un dur martyre »", [26]]]],
+        ["c) La scission du corps et du cœur", [["cœur personnifié", "« Son cœur continue d'être attiré »", [26, 27]], ["parallélisme, antithèse", "« le corps s'en va mais le cœur reste »", [28]]]],
+        ["d) La trace du sang", [["euphémisme, image finale, prolepse de l'accusation", "« il reste quelque chose, car les draps sont tachés et colorés par le sang »", [29, 30]]]]] }
+    ],
+    numeros: [1, 2, 3, 4, 5, 6, 7, 8, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 22, 23, 24, 25, 26, 27, 28],
+    alineas: [1],
+    vers: ["Alors la reine s'éloigne et lui se prépare, prenant ses dispositions pour venir à bout de", "la fenêtre. Il saisit les barreaux, les secoue, les tire si bien qu'il les fait plier et les arrache de", "leur scellement. Mais le fer était si coupant qu'il se fit une entaille à la première phalange du", "petit doigt jusqu'aux nerfs, et qu'il se trancha complètement la première articulation du doigt", "voisin. Mais ni des gouttes de sang qui en tombent, ni d'aucune blessure il n'a conscience,", "car il a une tout autre préoccupation. La fenêtre est loin d'être basse, et pourtant Lancelot y", "passe très rapidement et lestement. Il trouve Keu endormi dans son lit et puis il arrive au lit", "de la reine.", "Il reste en adoration en s'inclinant devant elle, car c'est le corps saint auquel il", "croit le plus. Alors la reine lui tend les bras, les passe autour de lui, et puis le serre", "étroitement sur sa poitrine. Ainsi elle l'a attiré dans son lit, lui réservant le meilleur accueil", "qu'elle puisse jamais lui faire, car c'est Amour et son cœur qui lui dictent sa conduite, c'est", "inspirée par Amour qu'elle lui fait fête. Mais si elle éprouve pour lui un grand amour, lui", "éprouve pour elle un amour cent mille fois plus grand, car Amour n'a rien fait avec tous les", "autres cœurs en comparaison de ce qu'il a fait avec le sien. Dans son cœur Amour a repris", "force, si exclusivement que dans les autres cœurs on n'en voit qu'une pauvre", "image. Maintenant Lancelot a tout ce qu'il veut puisque la reine accueille avec faveur sa", "compagnie et ses caresses, puisqu'il la tient entre ses bras comme elle le tient entre les", "siens. Ce jeu lui est si doux et si bon, ce jeu des baisers, ce jeu des sens, qu'ils ont connu", "une joie si merveilleuse qu'on n'en a jamais entendu décrire, jamais connu de semblable.", "Mais quant à moi je n'en dirai pas davantage, car il est interdit à un conte d'en parler. C'est", "parmi les joies les plus prisées et la plus délicieuse, celle précisément pour laquelle le conte", "garde le silence et le secret.", "Lancelot eut beaucoup de joie et de plaisir toute cette nuit-là.", "Mais le jour arriva à son grand regret, et il dut se lever d'auprès de son amie. Ce lever fit de", "lui un vrai martyr, tant fut douloureuse la séparation ; il souffrit là un dur martyre. Son cœur", "continue d'être attiré du côté où est restée la reine. Il n'a pas la force de l'emmener car la", "reine l'a tellement charmé qu'il ne désire plus la quitter : le corps s'en va mais le cœur reste.", "Lancelot retourne droit à la fenêtre. Mais de son corps il reste quelque chose, car les draps", "sont tachés et colorés par le sang qui est tombé de ses doigts."]
+  },
+  {
     id: "texte-5", seq: 2, num: 5, titre: "« Le Mal »", auteur: "Arthur Rimbaud",
     source: "<i>Cahier de Douai</i> (1870) · sonnet en alexandrins",
     essentiel: [
@@ -146,12 +176,14 @@ var vueTexte = (function () {
       $("#poeme").innerHTML = h;
       ajuster();
     }
-    /* Poésie : réduire la police jusqu'à ce que le vers le plus long tienne sur une ligne (11 px au minimum, puis défilement horizontal) */
+    /* Une ligne du texte = une ligne à l'écran : police réduite si besoin (poésie : 11 px au minimum, puis défilement ; prose : 13 px, puis retour à la ligne) */
     function ajuster() {
-      var pm = $("#poeme"); if (P || !pm || pm.offsetParent === null) return;
-      pm.style.fontSize = "";
-      var fs = parseFloat(getComputedStyle(pm).fontSize);
-      while (pm.scrollWidth > pm.clientWidth && fs > 11) { fs -= 0.25; pm.style.fontSize = fs + "px"; }
+      var pm = $("#poeme"); if (!pm || pm.offsetParent === null) return;
+      pm.style.fontSize = ""; if (P) pm.classList.add("une-ligne");
+      var fs = parseFloat(getComputedStyle(pm).fontSize), min = P ? 13 : 11;
+      while (pm.scrollWidth > pm.clientWidth && fs > min) { fs -= 0.25; pm.style.fontSize = fs + "px"; }
+      /* Prose : si les lignes du recueil ne tiennent pas (téléphone), on les laisse se replier */
+      if (P && pm.scrollWidth > pm.clientWidth) { pm.classList.remove("une-ligne"); pm.style.fontSize = ""; }
     }
     window.addEventListener("resize", ajuster);
     $("#poeme").addEventListener("click", function (e) {
