@@ -1,6 +1,7 @@
 /* Rubrique Oral, sous-partie « Les textes de l'oral » : 4 séquences, une fiche de révision par texte.
    Pour ajouter un texte : pousser un objet dans TEXTES (seq = numéro de séquence, num = numéro du texte sur 16).
-   Le temps d'étude de l'oral blanc se calcule seul, au prorata du nombre de vers (ou de lignes) de chaque mouvement. */
+   Le temps d'étude de l'oral blanc se calcule seul, au prorata du nombre de vers (ou de lignes) de chaque mouvement.
+   Champ facultatif d'un mouvement : bornes ("v. 7-14") remplace l'affichage calculé quand un mouvement commence au milieu d'un vers. */
 var SEQUENCES = [
   { n: 1, titre: "Chrétien de Troyes, <i>Le Chevalier de la charrette</i>" },
   { n: 2, titre: "Arthur Rimbaud, <i>Cahier de Douai</i>" },
@@ -142,6 +143,26 @@ var TEXTES = [
     vers: ["Tandis que les crachats rouges de la mitraille", "Sifflent tout le jour par l'infini du ciel bleu ;", "Qu'écarlates ou verts, près du Roi qui les raille,", "Croulent les bataillons en masse dans le feu ;", "Tandis qu'une folie épouvantable broie", "Et fait de cent milliers d'hommes un tas fumant ;", "– Pauvres morts ! dans l'été, dans l'herbe, dans ta joie,", "Nature ! ô toi qui fis ces hommes saintement !... –", "– Il est un Dieu, qui rit aux nappes damassées", "Des autels, à l'encens, aux grands calices d'or ;", "Qui dans le bercement des hosannah s'endort,", "Et se réveille, quand des mères, ramassées", "Dans l'angoisse, et pleurant sous leur vieux bonnet noir,", "Lui donnent un gros sou lié dans leur mouchoir !"]
   },
   {
+    id: "texte-6", seq: 2, num: 6, titre: "« Au Cabaret-Vert, cinq heures du soir »", auteur: "Arthur Rimbaud",
+    source: "<i>Cahier de Douai</i> (1870) · sonnet en alexandrins",
+    essentiel: [
+      ["Projet de lecture", "Comment le poète décrit-il sa soirée au Cabaret-Vert en s'émancipant des codes littéraires traditionnels ?"],
+      ["Situation", "Octobre 1870 : Rimbaud, 16 ans, fugue en Belgique jusqu'à Charleroi. Troisième poème du deuxième cahier, avec « La Maline » et « Rêvé pour l'hiver »."],
+      ["Fil rouge", "Un sonnet prosaïque : césures et rejets non classiques, vocabulaire commun (tartines, jambon, chope), plaisirs de la chère et de la chair, jusqu'au rayon de soleil dans la bière : on peut faire de la poésie avec tout."],
+      ["Conclusion", "Forme traditionnelle du sonnet renouvelée, émancipation formelle ; un moment de liberté où l'adolescent goûte aux joies de la vie d'adulte. Ouverture : « Ma Bohème » ; « La Maline », suite de la soirée."]
+    ],
+    mouvements: [
+      { de: 1, a: 7, bornes: "v. 1-7", debut: "« Depuis huit jours »", fin: "« De la tapisserie. »", titre: "L'arrivée au cabaret et l'installation", parties: [
+        ["a) v. 1-2 : la fin d'une errance", [["notation temporelle du titre : une soirée de liberté", "« cinq heures du soir »", [1]], ["complément de temps + plus-que-parfait : la durée de la fugue", "« Depuis huit jours, j'avais déchiré »", [1]], ["césure au milieu du verbe : l'émancipation poétique", "« j'avais dé//chiré »", [1]], ["les chemins de la fugue, l'inconfort", "« Aux cailloux des chemins »", [2]], ["hémistiche bref, formule triomphale", "« J'entrais à Charleroi »", [2]], ["reprise du titre : un lieu de liberté", "« Au Cabaret-Vert »", [3]]]],
+        ["b) v. 3-7 : l'installation bienheureuse", [["passé simple : l'entrée dans l'action", "« je demandai »", [3]], ["vocabulaire commun, réalisme prosaïque (cf. Hugo)", "« des tartines / Du beurre et du jambon »", [3, 4]], ["imparfait du subjonctif : un souhait", "« qui fût à moitié froid »", [4]], ["adjectif en tête de quatrain + hyperbole", "« Bienheureux »", [5]], ["rejet : la posture de détente mimée", "« sous la table / Verte »", [5, 6]], ["simplicité du lieu", "« les sujets très naïfs »", [6]], ["clin d'œil aux <i>Contemplations</i> : une contemplation détendue", "« je contemplai »", [6]]]]] },
+      { de: 8, a: 14, bornes: "v. 7-14", debut: "« Et ce fut adorable »", fin: "« un rayon de soleil arriéré. »", titre: "Les plaisirs de la chair et de la chère", parties: [
+        ["a) v. 7-10 : l'arrivée de la serveuse", [["tirets, démonstratifs : une conversation avec le lecteur", "« ce fut », « Celle-là »", [7, 9]], ["présentatifs, exclamation : un style oral", "« ce fut adorable », « ce n'est pas un baiser qui l'épeure ! »", [7, 9]], ["description appétissante, césure non classique", "« aux tétons // énormes, aux yeux vifs », « Rieuse »", [8, 10]], ["commentaire entre tirets : une serveuse peu farouche", "« – Celle-là, ce n'est pas un baiser qui l'épeure ! – »", [9]]]],
+        ["b) v. 10-14 : les plaisirs de la chère", [["passé simple + détail du plat", "« m'apporta », « dans un plat colorié »", [10, 11]], ["synesthésie (vue, odorat, toucher)", "« tiède », « rose et blanc parfumé d'une gousse »", [11, 12]], ["rejet : le parfum de l'ail", "« D'ail »", [13]], ["césure non classique : une quantité généreuse", "« la chope // immense »", [13]], ["métonymie familière", "« sa mousse »", [13]], ["inversion du sujet, image poétique moderne", "« Que dorait un rayon de soleil arriéré »", [14]]]]] }
+    ],
+    strophes: [4, 8, 11],
+    vers: ["Depuis huit jours, j'avais déchiré mes bottines", "Aux cailloux des chemins. J'entrais à Charleroi.", "– Au Cabaret-Vert : je demandai des tartines", "Du beurre et du jambon qui fût à moitié froid,", "Bienheureux, j'allongeai les jambes sous la table", "Verte : je contemplai les sujets très naïfs", "De la tapisserie. – Et ce fut adorable,", "Quand la fille aux tétons énormes, aux yeux vifs,", "– Celle-là, ce n'est pas un baiser qui l'épeure ! –", "Rieuse, m'apporta des tartines de beurre,", "Du jambon tiède, dans un plat colorié,", "Du jambon rose et blanc parfumé d'une gousse", "D'ail, – et m'emplit la chope immense, avec sa mousse", "Que dorait un rayon de soleil arriéré."]
+  },
+  {
     id: "texte-7", seq: 2, num: 7, titre: "« Les Effarés »", auteur: "Arthur Rimbaud",
     source: "<i>Cahier de Douai</i> (1870) · 12 tercets (six sizains aabccb), deux octosyllabes et un tétrasyllabe",
     essentiel: [
@@ -222,7 +243,7 @@ var vueTexte = (function () {
     function proc(p) { return '<span class="lab">' + p[0] + ' : </span><span class="cit">' + p[1] + '</span>'; }
     var nbv = t.vers.length, P = !!t.prose, U = P ? "l. " : "v. ", UN = P ? "ligne" : "vers";
     var numero = function (i) { return t.numeros ? t.numeros[i - 1] : i; };
-    var bornes = function (m) { var a = numero(m.de), b = numero(m.a); return U + a + (a === b ? "" : "-" + b); };
+    var bornes = function (m) { if (m.bornes) return m.bornes; var a = numero(m.de), b = numero(m.a); return U + a + (a === b ? "" : "-" + b); };
     var mots = function (i) { return t.vers[i - 1].split(/\s+/).filter(function (w) { return /[\wÀ-ÿœ]/.test(w); }).length; };
     var taille = function (m) { var n = 0; for (var i = m.de; i <= m.a; i++) n += P ? mots(i) : 1; return n; };
     var total = 0; for (var i = 1; i <= nbv; i++) total += P ? mots(i) : 1;
